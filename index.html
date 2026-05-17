@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azizah Al-makli — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+
+  *, *::before, *::after { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+   }
+
+  :root {
+    --bg:       #f6f3f3;
+    --surface:  #d0cacaf7;
+    --card:     #fffdfd2e;
+    --dark:     #1a1a1a;
+    --mid:      #555;
+    --light:    #8a7f78;
+    --accent:   #6b5b4e;
+    --border:   rgba(0,0,0,0.12);
+  }
+
+  html { 
+    scroll-behavior: smooth;
+   }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+     font-family: "STIX Two Text", serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 6%;
+    background:#d1cccc;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Serif Display', serif;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-links { 
+    display: flex; 
+    gap: 2.5rem; 
+    list-style: none;
+   }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { 
+    color: var(--dark);
+   }
+
+  #hero {
+    min-height: 92vh;
+    padding: 5rem 6% 3rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--light);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 1.75rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--mid);
+    max-width: 430px;
+    margin-bottom: 2.75rem;
+  }
+  .hero-btns { 
+    display: flex; 
+    gap: 1rem; 
+    flex-wrap: wrap;
+   }
+  .btn {
+    display: inline-block;
+    font-family: "STIX Two Text", serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 30px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+    text-decoration: none;
+    border: none;
+  }
+  .btn:hover { 
+    opacity: 0.82; 
+    transform: translateY(-2px);
+   }
+  .btn-dark { 
+    background: var(--dark); 
+    color: #fff; 
+  }
+  .btn-outline { 
+    background: transparent; 
+    color: var(--dark); 
+    border: 1px solid var(--border);
+   }
+  .btn-outline:hover { 
+    border-color: var(--dark); 
+  }
+
+  /* Photo card */
+  .hero-photo-wrap { 
+    display: flex; 
+    justify-content: center; 
+    position: relative; 
+  }
+  .hero-photo-card {
+    width: 320px;
+    height: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .hero-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-placeholder {
+    text-align: center;
+    color: var(--light);
+  }
+  .photo-placeholder svg { 
+    opacity: .35; 
+    margin-bottom: .6rem;
+   }
+  .photo-placeholder p { 
+    font-size: .75rem; 
+    letter-spacing: 1px;
+   }
+  .hero-badge {
+    position: absolute;
+    bottom: -14px;
+    right: -14px;
+    background: var(--dark);
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 2px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  }
+  .hero-badge .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .hero-badge .lbl {
+    font-size: .62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .65;
+    margin-top: 3px;
+  }
+
+  .stats-strip {
+    grid-column: 1 / -1;
+    display: flex;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+  .stat-item { 
+    flex: 1; 
+    padding: 1.6rem 2rem; 
+    border-right: 1px solid var(--border);
+   }
+  .stat-item:last-child { 
+    border-right: none;
+   }
+  .stat-item .n { 
+    font-family: 'DM Serif Display', serif; 
+    font-size: 2.2rem; 
+  }
+  .stat-item .l { 
+    font-size: .7rem; 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+    color: var(--light); 
+    margin-top: 4px; 
+  }
+
+  /* ===== SECTIONS SHARED ===== */
+  section { 
+    padding: 5.5rem 6%; 
+  }
+  .section-label {
+    font-size: .7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before { 
+    content: ''; 
+    width: 28px; 
+    height: 1px; 
+    background: var(--light); 
+    display: block; 
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-grid { 
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 5rem;
+    align-items: start;
+     }
+  .about-text p { 
+     line-height: 1.9;
+     color: var(--mid); 
+     margin-bottom: 1.1rem; 
+    }
+  .about-highlights { 
+    display: flex; 
+    flex-direction: column; 
+    gap: .75rem; 
+    margin-top: 1.5rem; 
+  }
+  .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    /* font-size: .82rem; */
+    color: var(--mid);
+  }
+  .highlight-item::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .about-photo-box {
+    aspect-ratio: 3/4;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .about-photo-box img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+  }
+  .about-photo-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px;
+    text-align: center;
+    font-size: .7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--light);
+    background: #d1cccce6;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  /* ===== SKILLS / TOOLS ===== */
+  #skills {
+    background: var(--bg); 
+  }
+  .tools-cat {
+    margin-bottom: 3rem;
+   }
+  .tools-cat h3 {
+    font-size: .72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 1.5rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .tool-card {
+    background: var(--card);
+    padding: 1rem 1rem;
+    text-align: center;
+    transition: background .2s, transform .2s;
+  }
+  .tool-card:hover {
+    background: var(--surface);
+    transform: translateY(-3px);
+     }
+  .tool-card .icon { 
+    font-size: 2.2rem;
+    margin-bottom: .75rem; 
+    display: block;
+   }
+  .tool-card .name {
+   font-size: .82rem; 
+   font-weight: 600; 
+   color: var(--dark); 
+  }
+  .tool-card .type { 
+    font-size: .7rem; 
+    color: var(--light); 
+    margin-top: 3px; 
+  }
+
+  /* ===== PROJECTS ===== */
+  #projects { 
+    background: var(--card);
+    border-top: 1px solid var(--border);
+     }
+  .project-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .project-row:last-child { 
+    border-bottom: 1px solid var(--border);
+   }
+  .project-row.flip {
+     direction: rtl;
+     }
+  .project-row.flip > * {
+     direction: ltr; 
+    }
+  .proj-mockup {
+    border: 2px solid var(--border);
+    border-radius: 7px;
+    aspect-ratio: 18/10;
+    overflow: hidden;
+  }
+  .proj-mockup img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+  
+  .mockup-ui {
+    width: 88%; height: 80%;
+    background: var(--card);
+    border-radius: 3px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mu-bar {
+    height: 7px;
+    background: var(--surface);
+    border-radius: 99px;
+  }
+  .mu-bar.w40 {
+     width: 40%;
+     }
+  .mu-bar.w65 {
+     width: 65%;
+     }
+  .mu-bar.w80 {
+     width: 80%;
+     }
+     .icon img{
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+}
+  .mu-grid { 
+    display: grid;
+     grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px; margin-top: 4px;
+     }
+  .mu-cell {
+    background: var(--surface);
+    border-radius: 2px;
+    height: 32px;
+  }
+  .mu-cell.hi {
+     background: #c9b99a;
+     }
+  .proj-num { 
+    font-size: .7rem;
+     letter-spacing: 3px;
+      text-transform: uppercase;
+       color: var(--light); 
+       margin-bottom: .6rem;
+   }
+  .proj-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .proj-desc { 
+    font-size: .85rem;
+    line-height: 1.85; 
+    color: var(--mid);
+    margin-bottom: 1.5rem; 
+    }
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+   }
+  .proj-tag {
+    font-size: .67rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--surface);
+    color: var(--mid);
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--dark);
+    padding-bottom: 2px;
+    transition: opacity .2s;
+  }
+  .proj-link:hover { 
+    opacity: .65; 
+  }
+
+  /* ===== CONTACT ===== */
+  #contact { 
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+   }
+  .contact-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 5rem;
+    max-width: 700px;
+  }
+  .contact-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+    margin-bottom: 4rem;
+  }
+  .contact-col label {
+    display: block;
+    font-size: .68rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: .5rem;
+  }
+  .contact-col a, .contact-col p {
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--dark);
+    text-decoration: none;
+    word-break: break-all;
+    transition: opacity .2s;
+  }
+  .contact-col a:hover { opacity: .65; }
+  .contact-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .socials {
+    display: flex;
+    gap: .75rem;
+   }
+  .soc-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; 
+    justify-content: center;
+    font-size: 1rem;
+    transition: border-color .2s;
+    text-decoration: none;
+  }
+  .soc-btn:hover {
+    border-color: var(--dark);
+     }
+  .back-btn {
+    display: flex; 
+    align-items: center; 
+    gap: .5rem;
+    font-size: .78rem; 
+    color: var(--mid);
+    background: none; 
+    border: none; 
+    cursor: pointer;
+    transition: color .2s;
+     font-family: "STIX Two Text", serif;
+  }
+  .back-btn:hover {
+     color: var(--dark);
+     }
+  .back-btn .arrow {
+    width: 30px; 
+    height: 30px; 
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.on {
+    opacity: 1; 
+    transform: none; 
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    #hero {
+       grid-template-columns: 1fr; 
+      }
+    .hero-photo-wrap {
+       display: none; 
+      }
+    .about-grid {
+       grid-template-columns: 1fr; 
+      }
+    .project-row, .project-row.flip {
+       grid-template-columns: 1fr; 
+       direction: ltr;
+       }
+    .contact-cols { 
+      grid-template-columns: 1fr; 
+    }
+    .stats-strip { 
+      flex-wrap: wrap;
+     }
+    .stat-item {
+       border-right: none; 
+       border-bottom: 1px solid var(--border);
+       }
+    nav { 
+      padding: 1rem 5%; 
+    }
+    .nav-links {
+      gap: 1.25rem; 
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<nav>
+  <a class="nav-logo" href="#hero"></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Tools</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section id="hero">
+  <div>
+    <p class="hero-eyebrow"> Data Analyst</p>
+    <h1 class="hero-title">
+      Transforming raw data into<br>
+      <em>meaningful</em><br>
+      insights.
+    </h1>
+    <p class="hero-desc">
+      I specialize in SQL, Python, and Power BI — delivering insights
+      that drive growth and informed decision
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-dark">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-card">
+      <img src="image/Logo.jpeg" alt=""> 
+      <div class="about-photo-label">Azizah AL-malki — Data Analyst</div>
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ABOUT ======= -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p class="section-label">Who I am</p>
+      <h2 class="section-title">About Me</h2>
+      <p>I specialize in SQL, Python, and Power BI, and I'm known for delivering insights that drive growth and informed decision-making.</p>
+      <p>From cleaning raw datasets to building executive-ready dashboards, I bridge the gap between complex data and clear business direction.</p>
+      <div class="about-highlights">
+        <div class="highlight-item">SQL &amp; Python for data extraction and transformation</div>
+        <div class="highlight-item">Power BI &amp; Excel for interactive dashboards</div>
+        <div class="highlight-item">Strong communication of data-driven insights</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SKILLS / TOOLS ======= -->
+<section id="skills">
+  <p class="section-label">What I use</p>
+  <h2 class="section-title reveal">Tools &amp; Technologies</h2>
+
+
+  <div class="tools-cat reveal">
+  <h3>Analytics Stack</h3>
+
+  <div class="tools-grid">
+
+<div class="tool-card">
+      <span class="icon">
+        <img src="image/Sqlserver.png" alt="SQL Server">
+      </span>
+      <div class="name">SQL Server</div>
+      <div class="type">Database</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="icon">
+        <img src="image/excel.png" alt="Excel">
+      </span>
+      <div class="name">Excel</div>
+      <div class="type">Spreadsheets</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="icon">
+        <img src="image/Python.png" alt="Python">
+      </span>
+      <div class="name">Python</div>
+      <div class="type">Programming</div>
+    </div>
+<div class="tool-card">
+      <span class="icon">
+        <img src="image/Powerbi.png" alt="SQL Server">
+      </span>
+      <div class="name">Power BI</div>
+      <div class="type">Dashboards</div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div> 
+</section>
+
+<!-- ======= PROJECTS ======= -->
+<section id="projects">
+  <p class="section-label">My work</p>
+  <h2 class="section-title reveal">Featured Projects</h2>
+
+  <!-- PROJECT 1 -->
+  <div class="project-row reveal">
+    <div class="proj-mockup">
+     <img src="image/Mobile_Dashboard.png" alt="MRI Dashboard"> 
+      <div class="mockup-ui">
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <div style="width:12px;height:12px;border-radius:50%;background:#c9b99a;"></div>
+          <div style="flex:1;background:var(--surface);border-radius:2px;"></div>
+        </div>
+        <div class="mu-bar w80"></div>
+        <div class="mu-bar w40" style="margin-top:4px;"></div>
+        <div class="mu-grid">
+          <div class="mu-cell hi"></div><div class="mu-cell"></div><div class="mu-cell"></div>
+          <div class="mu-cell"></div><div class="mu-cell hi"></div><div class="mu-cell"></div>
+          <div class="mu-cell"></div><div class="mu-cell"></div><div class="mu-cell hi"></div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:6px;">
+          <div style="flex:2;height:18px;background:var(--surface);border-radius:2px;"></div>
+          <div style="flex:1;height:18px;background:var(--surface);border-radius:2px;"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="proj-num">Project #01</p>
+      <h3 class="proj-title">Mobile Dashboard Analysis</h3>
+      <p class="proj-desc">
+        I developed an interactive mobile analytics dashboard using Python and Power BI to analyze smartphone market trends and device characteristics. 
+        The dashboard provides insights into pricing categories, 5G support, battery performance, brand distribution, and device ratings, enabling efficient comparison between Android and iOS devices through dynamic visualizations and filters.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Power Bi</span>
+        <span class="proj-tag">Smartphone Data</span>
+        <span class="proj-tag">Market Analysis</span>
+      </div>
+      
+      <a href="https://app.powerbi.com/groups/me/reports/fb96aa8e-aa55-4696-be1c-ec6e64701ed0?ctid=2e42e661-01a4-4397-b51b-7f85144c710b&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="proj-link">View Dashboard →</a>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="project-row flip reveal">
+    <div class="proj-mockup">
+      <img src="image/Salary_Dashboard.png" alt="Cars in Naija">
+      <div class="mockup-ui">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <div style="width:55%;height:8px;background:var(--surface);border-radius:2px;"></div>
+          <div style="width:22%;height:8px;background:#c9b99a;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <div style="flex:1;padding:6px;background:var(--surface);border-radius:2px;text-align:center;font-size:8px;color:#888;">N1.4M</div>
+          <div style="flex:1;padding:6px;background:var(--surface);border-radius:2px;text-align:center;font-size:8px;color:#888;">29K km</div>
+          <div style="flex:1;padding:6px;background:var(--surface);border-radius:2px;text-align:center;font-size:8px;color:#888;">224+</div>
+        </div>
+        <div style="display:flex;gap:6px;flex:1;">
+          <div style="flex:1.5;background:var(--surface);border-radius:2px;display:flex;align-items:center;justify-content:center;">
+            <div style="width:34px;height:34px;border-radius:50%;border:3px solid #c9b99a;"></div>
+          </div>
+          <div style="flex:2;background:var(--surface);border-radius:2px;"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="proj-num">Project #02</p>
+      <h3 class="proj-title">Developers Salary & Skills Analysis Dashboard</h3>
+      <p class="proj-desc">
+        An interactive dashboard designed to analyze global developer and salary trends
+         using survey-based data from programmers across multiple countries. 
+         Using Excel and Power BI, the dashboard provides clear insights into salary distribution, programming languages, job roles, job satisfaction, and demographic patterns, enabling efficient exploration of trends within the tech industry
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">Power BI</span>
+        <span class="proj-tag">Data Analysis</span>
+        <span class="proj-tag">Skills Analytics</span>
+        <span class="proj-tag">Salary Dashboard</span>
+      </div>
+      
+      <a href="https://app.powerbi.com/groups/me/reports/46739e71-2019-4ece-a607-eca47ddcd355?ctid=2e42e661-01a4-4397-b51b-7f85144c710b&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="proj-link">View Dashboard →</a>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="project-row reveal">
+    <div class="proj-mockup">
+     <img src="image/HRDashborad.png" alt="MRI Dashboard"> 
+      <div class="mockup-ui">
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <div style="width:12px;height:12px;border-radius:50%;background:#c9b99a;"></div>
+          <div style="flex:1;background:var(--surface);border-radius:2px;"></div>
+        </div>
+        <div class="mu-bar w80"></div>
+        <div class="mu-bar w40" style="margin-top:4px;"></div>
+        <div class="mu-grid">
+          <div class="mu-cell hi"></div><div class="mu-cell"></div><div class="mu-cell"></div>
+          <div class="mu-cell"></div><div class="mu-cell hi"></div><div class="mu-cell"></div>
+          <div class="mu-cell"></div><div class="mu-cell"></div><div class="mu-cell hi"></div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:6px;">
+          <div style="flex:2;height:18px;background:var(--surface);border-radius:2px;"></div>
+          <div style="flex:1;height:18px;background:var(--surface);border-radius:2px;"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="proj-num">Project #03</p>
+      <h3 class="proj-title">HR Employee Attrition Dashboard</h3>
+      <p class="proj-desc">
+       I developed an HR analytics dashboard using Python and Power BI to analyze employee attrition patterns and workforce trends.
+        The dashboard provides data-driven insights into attrition rates across departments, age groups, work-life balance, overtime, and monthly income, helping identify key factors influencing employee turnover and supporting strategic HR decision-making.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Power BI</span>
+        <span class="proj-tag">HR Dashboard</span>
+        <span class="proj-tag">Data Analysis</span>
+      </div>
+      
+      <a href="https://app.powerbi.com/groups/me/reports/c0702380-4d7d-4907-9314-bc1dfd94ab69?ctid=2e42e661-01a4-4397-b51b-7f85144c710b&pbi_source=linkShare" target="_blank" rel="noopener noreferrer" class="proj-link">View Dashboard →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTACT ======= -->
+<section id="contact">
+  <h2 class="contact-headline reveal">Let's work<br>together!</h2>
+  <div class="contact-cols reveal">
+    <div class="contact-col">
+      <label>Email</label>
+      <a href="mailto:AzizaFarhan@outlook.sa">AzizaFarhan@outlook.sa</a>
+    </div>
+    <div class="contact-col">
+      <label>Phone</label>
+      <p>+966502230656</p>
+    </div>
+    <div class="contact-col">
+  <label>LinkedIn</label>
+  <a href="https://www.linkedin.com/in/azizah-al-malki-523469204/" target="_blank">View My Profile</a>
+</div>
+  </div>
+  <div class="contact-footer reveal">
+    <button class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <span class="arrow">↑</span>
+      Back to Top
+    </button>
+  </div>
+</section>
+
+<!-- ======= SCRIPTS ======= -->
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--dark)' : '';
+    });
+  });
+</script>
+</body>
+</html>
